@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>지하철 2호선 정거장 수 계산기</title>
+   
+</head>
+<body>
+
+    <h1> 지하철 2호선 정거장 수 계산기</h1>
+    <div class="container">
+
+        <div class="input-group">
+            <label for="startStation">출발역:</label>
+            <select id="startStation"></select>
+        </div>
+
+        <div class="input-group">
+            <label for="endStation">도착역:</label>
+            <select id="endStation"></select>
+        </div>
+
+        <button onclick="calculateStations()">정거장 수 계산하기</button>
+
+        <div id="result">
+            출발역과 도착역을 선택하고 계산 버튼을 눌러주세요.
+        </div>
+
+    </div>
+
+    <script>
+       
+        const line2Stations = [
+            "시청", "을지로3가", "을지로4가", "동대문역사문화공원", "신당", "상왕십리", "왕십리", 
+            "한양대", "뚝섬", "성수", "건대입구", "구의", "강변", "잠실나루", "잠실", 
+            "신천", "종합운동장", "삼성", "선릉", "역삼", "강남", "교대", "서초", 
+            "방배", "사당", "낙성대", "서울대입구", "봉천", "신림", "신대방", 
+            "구로디지털단지", "대림", "신도림", "문래", "영등포구청", "당산", "합정", 
+            "홍대입구", "신촌", "이대", "아현", "충정로"
+           
+        ];
+
+       
+        function initializeSelects() {
+            const startSelect = document.getElementById('startStation');
+            const endSelect = document.getElementById('endStation');
+
+            line2Stations.forEach(station => {
+                const startOption = new Option(station, station);
+                const endOption = new Option(station, station);
+                
+                startSelect.add(startOption);
+                endSelect.add(endOption);
+            });
+            
+           
+            startSelect.value = "잠실";
+            endSelect.value = "을지로3가";
+        }
+
+       
+        function calculateStations() {
+            
+            const start = document.getElementById('startStation').value;
+            const end = document.getElementById('endStation').value;
+            const resultDiv = document.getElementById('result');
+
+           
+            if (start === end) {
+                resultDiv.textContent = `출발역과 도착역이 같습니다. (정거장 수: 0)`;
+                return;
+            }
+
+           
+            const startIndex = line2Stations.indexOf(start);
+            const endIndex = line2Stations.indexOf(end);
+
+            
+            const totalStations = line2Stations.length;
+
+            
+            let distanceClockwise;
+            if (endIndex > startIndex) {
+                
+                distanceClockwise = endIndex - startIndex;
+            } else {
+               
+                distanceClockwise = (totalStations - startIndex) + endIndex;
+            }
+
+            
+            const distanceCounterClockwise = totalStations - distanceClockwise;
+            
+            
+            const shortestDistance = Math.min(distanceClockwise, distanceCounterClockwise);
+
+           
+            
+            resultDiv.innerHTML = `
+                **출발역:** ${start} <br>
+                **도착역:** ${end} <br>
+                --- <br>
+                ** 최단 정거장 수:** ${shortestDistance} 정거장
+                
+               
+            `;
+
+            console.log(`출발: ${start} (${startIndex}), 도착: ${end} (${endIndex})`);
+            console.log(`시계방향 거리: ${distanceClockwise}, 반시계방향 거리: ${distanceCounterClockwise}`);
+        }
+
+        
+        window.onload = initializeSelects;
+    </script>
+
+</body>
+</html>

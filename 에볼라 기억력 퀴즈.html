@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>에볼라 기억력 퀴즈</title>
+</head>
+<body>
+
+    <h2>기억력 언어 문제해결 능력 훈련</h2>
+
+    <img src="문제 사진.png" alt="에볼라 관련 기사 본문" width="500" id="quiz-image">
+    
+    <h3>남은 시간: <span id="time-left">30</span>초</h3>
+
+    <div>
+        <label for="q1-input">Q1. 에볼라는 어느 지역에서 시작되었나요?</label>
+        <br> <input type="text" id="q1-input">
+        <button id="q1-button">확인</button>
+        <p id="q1-feedback"></p>
+    </div>
+
+    <div>
+        <label for="q2-input">Q2. 에볼라에 감염되면 치사율이 얼마인가요?</label>
+        <br>
+        <input type="text" id="q2-input">
+        <button id="q2-button">확인</button>
+        <p id="q2-feedback"></p> 
+    </div>
+
+    <div>
+        <label for="q3-input">Q3. 에볼라의 백신이 개발되어 있나요?</label>
+        <br>
+        <input type="text" id="q3-input">
+        <button id="q3-button">확인</button>
+        <p id="q3-feedback"></p>
+    </div>
+
+    <script>
+        const ANSWER_1 = "서아프리카";
+        const ANSWER_2 = "최대 90%";
+        const ANSWER_3 = "아니요";
+
+        document.getElementById("q1-button").addEventListener("click", function() {
+            const userInput = document.getElementById("q1-input").value;
+            const feedback = document.getElementById("q1-feedback");
+
+            if (userInput === ANSWER_1) {
+                feedback.textContent = "정답입니다!";
+            } else {
+                feedback.textContent = "틀렸습니다. (정답: " + ANSWER_1 + ")";
+            }
+        });
+
+        document.getElementById("q2-button").addEventListener("click", function() {
+            const userInput = document.getElementById("q2-input").value.replace(/\s/g, "");
+            const cleanedAnswer = ANSWER_2.replace(/\s/g, "");
+            const feedback = document.getElementById("q2-feedback");
+            
+            if (userInput === cleanedAnswer) {
+                feedback.textContent = "정답입니다!";
+            } else {
+                feedback.textContent = "틀렸습니다. (정답: " + ANSWER_2 + ")";
+            }
+        });
+
+        document.getElementById("q3-button").addEventListener("click", function() {
+            const userInput = document.getElementById("q3-input").value;
+            const feedback = document.getElementById("q3-feedback");
+
+            if (userInput === ANSWER_3) {
+                feedback.textContent = "정답입니다!";
+            } else {
+                feedback.textContent = "틀렸습니다. (정답: " + ANSWER_3 + ")";
+            }
+        });
+
+        let secondsLeft = 30; 
+        const timerDisplay = document.getElementById("time-left");
+        const image = document.getElementById("quiz-image");
+
+        const countdown = setInterval(function() {
+            
+            secondsLeft = secondsLeft - 1; 
+            
+            if (timerDisplay) { 
+                timerDisplay.textContent = secondsLeft; 
+            }
+
+            if (secondsLeft <= 0) {
+                clearInterval(countdown);
+                if (image) { 
+                    image.style.display = "none";
+                }
+                if (timerDisplay) {
+                    timerDisplay.textContent = "시간 종료"; 
+                }
+            }
+
+        }, 1000);
+
+    </script>
+
+</body>
+</html>

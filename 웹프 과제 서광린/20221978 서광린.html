@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>기억력 훈련</title>
+</head>
+<body>
+
+<h2>기억력 · 집중력 · 시공간 지각 훈련</h2>
+
+<div id="imageBox" style="display: none;">
+  <img id="img1" src="가방.jpg" width="120">
+  <img id="img2" src="연필.jpg" width="120">
+  <img id="img3" src="사과.jpg" width="120">
+  <img id="img4" src="우산.jpg" width="120">
+  <img id="img5" src="시계.jpg" width="120"><br>
+  <img id="img6" src="바나나.jpg" width="120">
+  <img id="img7" src="주전자.jpg" width="120">
+  <img id="img8" src="공책.jpg" width="120">
+  <img id="img9" src="선풍기.jpg" width="120">
+  <img id="img10" src="가위.jpg" width="120">
+</div>
+
+<div style="border:1px solid #000; padding:10px; width:350px; margin-top:10px;">
+  위 그림 속 물건들을 기억합니다.<br>
+  사진을 가리고 그림 속에 있던 물건들을<br>
+  기억나는 대로 적어 주세요. (쉼표로 구분)
+</div>
+
+<p id="timer"></p>
+<button id="startBtn" onclick="start()">시작</button>
+
+<div id="inputBox" style="display:none; margin-top:10px;">
+  <input id="userInput" 
+         style="width:450px; height:30px; font-size:17px;" 
+         placeholder="예: 사과, 연필, 가방">
+
+  <button onclick="checkMatch()">확인</button>
+  <button onclick="submitScore()">제출</button>
+</div>
+
+<p id="result"></p>
+
+<script>
+let items = ["가방", "연필", "사과", "우산", "시계", "바나나", "주전자", "공책", "선풍기", "가위"];
+let time = 30;
+
+function start() {
+  document.getElementById("imageBox").style.display = "block";
+  let countdown = setInterval(() => {
+    document.getElementById("timer").innerText = time;
+
+    if (time === 0) {
+      clearInterval(countdown);
+      document.getElementById("imageBox").style.display = "none";
+      document.getElementById("startBtn").style.display = "none";
+      document.getElementById("inputBox").style.display = "block";
+      return;
+    }
+
+    time--;
+  }, 1000);
+}
+
+function checkMatch() {
+  let user = document.getElementById("userInput").value.split(",").map(v => v.trim());
+  let allCorrect = items.every(v => user.includes(v));
+  alert(allCorrect ? "모든 답이 작성되었습니다." : "답을 모두 작성해 주세요.");
+}
+
+function submitScore() {
+  let user = document.getElementById("userInput").value.split(",").map(v => v.trim());
+
+  let correct = items.filter(v => user.includes(v)).length;
+  let total = items.length;
+
+  document.getElementById("result").innerText = "정답: " + correct + " / " + total;
+}
+</script>
+
+</body>
+</html>
+
+가방, 연필, 사과, 우산, 시계, 바나나, 주전자, 공책, 선풍기, 가위
